@@ -11,14 +11,14 @@ export default function SearchHomepage({ onSearch }: SearchHomepageProps) {
   const [isTypingComplete, setIsTypingComplete] = useState(false);
   const targetText = 'RAJA CHERA KESAREE';
 
-  // Typing animation
+  // Typing animation - fully deterministic to prevent concurrent rendering typo issues
   useEffect(() => {
     let index = 0;
+    setQuery('');
     const typingInterval = setInterval(() => {
-      if (index < targetText.length) {
-        setQuery((prev) => prev + targetText.charAt(index));
-        index++;
-      } else {
+      index++;
+      setQuery(() => targetText.slice(0, index));
+      if (index >= targetText.length) {
         clearInterval(typingInterval);
         setIsTypingComplete(true);
       }
@@ -219,8 +219,6 @@ export default function SearchHomepage({ onSearch }: SearchHomepageProps) {
       <footer className="bg-[#171717] border-t border-[#303134] text-xs text-gray-400 py-3 px-6 flex flex-col sm:flex-row justify-between items-center space-y-2 sm:space-y-0">
         <div className="flex space-x-4">
           <span>India</span>
-          <span className="text-gray-600">|</span>
-          <span className="text-[#8ab4f8]">Easwari Alumni Network</span>
         </div>
         <div className="flex space-x-6">
           <span>Google dark-mode portfolio theme</span>
